@@ -59,3 +59,9 @@ data/
     └── (SAME BRANCHING AS "audio-samples/")
 ```
 The test and validation folders must contain exactly the same internal folder structure as train, including both language folders and all corresponding command category folders.
+
+## Developer setup: preparing and loading images
+
+1. Download the shared Google Drive `audio-samples` folder and place it in the repository's `data/` directory. The resulting path should be `data/audio-samples/`, with `train`, `validation`, and `test` folders inside it.
+2. From the repository root, open and run all cells in [`3.data-preparation.ipynb`](./3.data-preparation.ipynb). The notebook creates the converted audio in `data/audio-wav/`, and the images in `data/image-samples-original/` and `data/image-samples-augmented/`.
+3. Use Keras's `image_dataset_from_directory` to load either the original or augmented images. See [`models/CNN-model.ipynb`](./models/CNN-model.ipynb) for the detailed loading code.
